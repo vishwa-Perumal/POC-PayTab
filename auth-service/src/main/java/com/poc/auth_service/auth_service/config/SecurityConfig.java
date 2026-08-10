@@ -60,11 +60,15 @@ public class SecurityConfig {
     }
 
 //    @Bean
-//    AuthenticationManager authenticationManager(UserDetailsService userDetailsService) {
-//        AuthenticationProvider daoAuthenticationProvider =
-//                new DaoAuthenticationProvider();
+//    public AuthenticationProvider authenticationProvider(
+//            UserDetailsService userDetailsService,
+//            PasswordEncoder passwordEncoder) {
 //
-//        daoAuthenticationProvider.setUserDetailsService(userDetailsService);
+//        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+//        provider.setUserDetailsService(userDetailsService);
+//        provider.setPasswordEncoder(passwordEncoder);
+//
+//        return provider; // Must return the provider!
 //    }
 
 }
