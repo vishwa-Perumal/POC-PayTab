@@ -16,14 +16,14 @@ public class DataInitializer {
             // Customer User
             UserEntity customer = new UserEntity();
             customer.setUsername("vishwa");
-            customer.setPassword(encoder.encode("password123")); // Encoded with BCrypt
+            customer.setPassword(encoder.encode("password123"));
             customer.setRole("CUSTOMER");
             repository.save(customer);
 
             // Admin User
             UserEntity admin = new UserEntity();
             admin.setUsername("admin");
-            admin.setPassword(encoder.encode("admin123"));     // Encoded with BCrypt
+            admin.setPassword(encoder.encode("admin123"));
             admin.setRole("SUPER_ADMIN");
             repository.save(admin);
         };

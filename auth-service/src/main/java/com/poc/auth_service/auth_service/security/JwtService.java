@@ -22,7 +22,7 @@ public class JwtService {
                 .claim("userId", user.getId())
                 .claim("role", user.getRole())
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30)) // Valid for 30 minutes
+                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30))
                 .signWith(key)
                 .compact();
     }

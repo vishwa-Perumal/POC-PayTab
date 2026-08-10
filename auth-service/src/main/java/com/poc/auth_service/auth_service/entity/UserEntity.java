@@ -15,10 +15,10 @@ public class UserEntity {
     private String username;
 
     @Column(nullable = false)
-    private String password; // Stored securely using BCrypt
+    private String password;
 
     @Column(nullable = false)
-    private String role;     // e.g., CUSTOMER or SUPER_ADMIN
+    private String role;
 
     // Getters and Setters
     public Long getId() { return id; }

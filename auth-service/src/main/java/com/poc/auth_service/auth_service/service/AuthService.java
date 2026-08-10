@@ -25,7 +25,7 @@ public class AuthService {
     }
 
     public LoginResponse login(LoginRequest request) {
-        // Step 1: Authenticate via Spring Security Manager (checks BCrypt)
+
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getUsername(),
@@ -33,11 +33,11 @@ public class AuthService {
                 )
         );
 
-        // Step 2: Fetch user record from database
+
         UserEntity user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Step 3: Generate and return JWT
+
         String token = jwtService.generateToken(user);
         return new LoginResponse(token);
     }
